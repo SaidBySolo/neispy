@@ -1,7 +1,7 @@
 from typing import Any, Optional
 
 from aiohttp.client import ClientSession
-from typing_extensions import Literal, Unpack
+from typing_extensions import Unpack
 
 from neispy.domain import *
 from neispy.params import *
@@ -14,18 +14,14 @@ class SyncNeispyRequest:
     def __init__(
         self,
         KEY: Optional[str],
-        Type: Literal["json", "xml"],
         pIndex: int,
         pSize: int,
         session: Optional[ClientSession],
-        only_rows: bool = True,
     ) -> None:
         self.KEY = KEY
         self.pIndex = pIndex
         self.pSize = pSize
-        self.Type = Type
         self.session = session
-        self.only_rows = only_rows
 
     def request(
         self,
@@ -62,11 +58,9 @@ class SyncNeispy(SyncNeispyRequest):
     def __init__(
         self,
         KEY: Optional[str] = None,
-        Type: Literal["json", "xml"] = "json",
         pIndex: int = 1,
         pSize: int = 100,
         session: Optional[ClientSession] = None,
-        only_rows: bool = True,
     ) -> None: ...
     def schoolInfo(
         self,
